@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Translator</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+
+        .box {
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 80px;
+        }
+
+        .result {
+            margin-top: 20px;
+            background: #f3f3f3;
+            padding: 15px;
+            border-radius: 6px;
+        }
+        button{
+            padding: 5px 19px;
+            border: 2px solid deepskyblue;
+            cursor: pointer;
+        }
+        a{
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Translator</h2>
+<div class="box" id="correct-box">
+    <form method="POST">
+        {% csrf_token %}
+        <label>Enter Sentence:</label>
+        <textarea name="sentence" placeholder="Enter English text...">{{ input }}</textarea>
+        <br><br>
+        <button type="submit">Translate</button>
+    </form>
+    {% if translation %}
+        <div class="result">
+            <h3>Translation:</h3>
+            <p>{{ translation }}</p>
+        <button id="btn-wrong">Result is wrong?</button>
+        </div>
+    {% endif %}
+</div>
+
+{% if translation %}
+<div class="result" id="correct-form" style="display:none;">
+    <h3>Translation:</h3>
+    <p>{{ translation }}</p>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="sentence" value="{{ input }}">
+        <label>If wrong, write the correct translation:</label>
+        <textarea name="correct" placeholder="Write correct translation..."></textarea>
+        <br><br>
+        <button type="submit">Submit Correct Answer</button>
+    </form>
+</div>
+{% endif %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const btn = document.getElementById("btn-wrong");
+    const formBox = document.getElementById("correct-form");
+
+    if (btn) {
+        btn.addEventListener("click", function() {
+            if (formBox.style.display === "none") {
+                formBox.style.display = "block";
+            } else {
+                formBox.style.display = "none";
+            }
+        });
+    }
+});
+</script>
+
+</body>
+</html>
